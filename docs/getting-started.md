@@ -1,12 +1,28 @@
 # Getting started
 
-This page shows how to add laravel-rust-xml to a project and where to go from there.
+Use Rust 1.99 or later and Laravel for Rust 0.7 for the route helper.
 
-Add the crate:
-
-```toml
-[dependencies]
-laravel-rust-xml = { git = "https://github.com/bowerbird-si/laravel-rust-xml" }
+```sh
+cargo add laravel-rust-xml
 ```
 
-Then follow the quick start in the [README](https://github.com/bowerbird-si/laravel-rust-xml#quick-start).
+The document uses a default namespace. The expected root uses its URI in braces.
+
+```rust
+//! Read a namespaced document.
+use laravel_rust_xml::{Service, Value};
+
+fn main() -> laravel_rust_xml::Result<()> {
+    let service = Service::new();
+    let xml = r#"<title xmlns="urn:book">Field notes</title>"#;
+    let title = service.expect(&["{urn:book}title"], xml)?;
+    assert!(matches!(title, Value::Text(s) if s == "Field notes"));
+    Ok(())
+}
+```
+
+Call `laravel_rust_xml::response` in a route with the service, root name and value. No provider registration is needed.
+
+## Next
+
+[Write a response](cookbook.md) or [compare the PHP API](migrating-from-php.md).

@@ -1,26 +1,17 @@
-//! Rust port of sabre/xml: TODO: one sentence on what laravel-rust-xml does.
-//!
-//! Upstream: <https://github.com/sabre-io/xml>
-//!
-//! ```
-//! assert_eq!(laravel_rust_xml::version(), env!("CARGO_PKG_VERSION"));
-//! ```
-#![forbid(unsafe_code)]
-#![deny(missing_docs)]
+//! XML responses for Laravel for Rust.
+use laravel::http::{HeaderValue, Response, header};
+pub use laravel_rust_xml_core::*;
 
-/// The version of this crate.
-///
-/// ```
-/// assert!(!laravel_rust_xml::version().is_empty());
-/// ```
-pub fn version() -> &'static str {
-    env!("CARGO_PKG_VERSION")
-}
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn version_is_set() {
-        assert_eq!(super::version(), env!("CARGO_PKG_VERSION"));
-    }
+/// Render UTF-8 XML for a Laravel route.
+pub fn response(service: &Service, root: &str, value: impl Into<Value>) -> Result<Response> {
+    let mut response = Response::new(service.write(root, value)?);
+    response.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("application/xml; charset=utf-8"),
+    );
+    response.headers_mut().insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+    Ok(response)
 }

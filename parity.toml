@@ -28,168 +28,200 @@ count = 22
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-30
 
 [[ability]]
 id = "parse"
 upstream = "Service::parse strings and streams, root name and value"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/core/tests/service.rs::context"]
 
 [[ability]]
 id = "expect"
 upstream = "Service::expect one or several roots"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/core/tests/service.rs::objects"]
 
 [[ability]]
 id = "clark"
 upstream = "Service::parseClarkNotation and Reader::getClark"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/core/tests/service.rs::context"]
 
 [[ability]]
 id = "reader"
 upstream = "Service::getReader, Reader::parse and parseCurrentElement"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#empty"]
 
 [[ability]]
 id = "inner"
 upstream = "Reader::parseInnerTree and parseGetElements with local maps"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#children"]
 
 [[ability]]
 id = "attributes"
 upstream = "Reader::parseAttributes in document order"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#attributes"]
 
 [[ability]]
 id = "text"
 upstream = "Reader::readText including descendants"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#descendants"]
 
 [[ability]]
 id = "mapping"
 upstream = "elementMap and getDeserializerForElementName"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/core/tests/service.rs::context"]
 
 [[ability]]
 id = "context"
 upstream = "pushContext and popContext restore maps and contextUri"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/core/tests/service.rs::context"]
 
 [[ability]]
 id = "write"
 upstream = "Service::getWriter and write with indentation"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#escape"]
 
 [[ability]]
 id = "standard"
 upstream = "Writer::write and standardSerializer scalars, arrays, callbacks and XmlSerializable"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#scalar"]
 
 [[ability]]
 id = "elements"
 upstream = "Writer::startElement and writeElement"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#inline"]
 
 [[ability]]
 id = "attribute-write"
 upstream = "Writer::writeAttributes and writeAttribute"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#names"]
 
 [[ability]]
 id = "namespaces"
 upstream = "namespaceMap, generated prefixes and default namespace resets"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#reset"]
 
 [[ability]]
 id = "classes"
 upstream = "classMap custom serializers"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/core/tests/service.rs::typed_callbacks"]
 
 [[ability]]
 id = "objects"
 upstream = "mapValueObject, writeValueObject and valueObject in both directions"
-status = "planned"
+status = "diverged"
 core = true
+tests = ["crates/core/tests/service.rs::objects"]
+reason = "Explicit field lists and typed constructors replace PHP property reflection."
 
 [[ability]]
 id = "base"
 upstream = "Element Base and XmlDeserializable"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#text"]
 
 [[ability]]
 id = "cdata"
 upstream = "Element Cdata"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#cdata"]
 
 [[ability]]
 id = "enum"
 upstream = "Element Elements and enum in both directions"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#enum"]
 
 [[ability]]
 id = "key-value"
 upstream = "Element KeyValue and keyValue with an optional namespace"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#keys"]
 
 [[ability]]
 id = "uri"
 upstream = "Element Uri with contextUri"
-status = "planned"
+status = "diverged"
 core = true
+tests = ["conformance/cases/xml.json#uri"]
+reason = "URI resolution uses the native URL library, which can normalize escapes and host names differently."
 
 [[ability]]
 id = "fragment"
 upstream = "Element XmlFragment, getXml and replay"
-status = "planned"
+status = "diverged"
 core = true
+tests = ["crates/core/tests/service.rs::fragment"]
+reason = "Detached fragments restore inherited bindings. Nested markup keeps its original spelling instead of libxml normalization."
 
 [[ability]]
 id = "repeat"
 upstream = "repeatingElements in both directions"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#repeat"]
 
 [[ability]]
 id = "mixed"
 upstream = "mixedContent text and element sequence"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance/cases/xml.json#mixed"]
 
 [[ability]]
 id = "call"
 upstream = "functionCaller named arguments"
-status = "planned"
+status = "diverged"
 core = true
+tests = ["crates/core/tests/service.rs::context"]
+reason = "The caller supplies parameter names and order explicitly."
 
 [[ability]]
 id = "errors"
 upstream = "ParseException, LibXMLException diagnostics and invalid arguments"
-status = "planned"
+status = "diverged"
 core = true
+tests = ["crates/core/tests/service.rs::limits"]
+reason = "Native errors preserve stream failures and report limits instead of exposing libxml error arrays."
 
 [[ability]]
 id = "options"
 upstream = "Service options and XML parser limits"
-status = "planned"
+status = "diverged"
 core = true
-
+tests = ["crates/core/tests/service.rs::limits"]
+reason = "Use explicit limits and a fixed set of encodings. DTDs and arbitrary libxml flags are disabled."

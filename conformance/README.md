@@ -20,3 +20,7 @@ scripts/kit parity check     # fails if the committed fixtures differ from what 
 ```
 
 Never edit a fixture by hand. The php-parity skill describes cases, diffs and differences from PHP.
+
+## Generated comparisons
+
+After installing the locked Composer dependencies, run `php conformance/php/corpus.php` and redirect stdout to a temporary file. Set `XML_CORPUS` to its absolute path for `cargo test -p laravel-rust-xml-core` or the Go module's `go test ./...`. Both readers require 24,000 entries. The corpus contains 12,000 read cases and 12,000 byte comparisons. It covers namespace bindings, attribute order, mixed content, CDATA, comments, processing instructions, encodings and malformed input. Application callback behavior is tested separately.

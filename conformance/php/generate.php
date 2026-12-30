@@ -1,7 +1,7 @@
 <?php
 
 // Runs every case in ../cases through sabre/xml and writes ../fixtures/<group>.json with a
-// provenance header. Replace the dispatch with the package's calls.
+// provenance header.
 
 declare(strict_types=1);
 

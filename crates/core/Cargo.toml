@@ -1,0 +1,28 @@
+[package]
+name = "laravel-rust-xml-core"
+description = "Rust port of sabre/xml: read and write XML with Clark names, ordered attributes and typed element mappings. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-xml-core"
+readme = "README.md"
+keywords = ["laravel", "xml", "sabre"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "LICENSES/**", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+xmlparser = "0.13.6"
+url = "2"
+encoding_rs = "0.8"
+thiserror = "2"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+
+[lints]
+workspace = true

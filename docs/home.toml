@@ -1,0 +1,19 @@
+tagline = "Read and write namespaced XML in Laravel for Rust."
+lead = "Match elements by URI, map repeated children to application values and write UTF-8 responses."
+install = "cargo add laravel-rust-xml"
+
+[[feature]]
+title = "Clark names"
+text = "Match the same element across documents that use different prefixes."
+
+[[feature]]
+title = "Mixed content"
+text = "Keep the text before and after each child in document order."
+
+[[feature]]
+title = "Value objects"
+text = "Register a constructor and its inverse for each application type."
+
+[[feature]]
+title = "XML responses"
+text = "Render a complete document before returning it from a route."

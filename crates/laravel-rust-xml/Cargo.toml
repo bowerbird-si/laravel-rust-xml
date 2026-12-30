@@ -1,11 +1,11 @@
 [package]
 name = "laravel-rust-xml"
-description = "Rust port of sabre/xml: TODO: one sentence on what laravel-rust-xml does. Community package, not affiliated with Laravel."
+description = "Rust port of sabre/xml: read and write XML with Clark names, ordered attributes and typed element mappings. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-xml"
 readme = "README.md"
 keywords = ["laravel", "xml", "sabre"]
 categories = ["web-programming"]
-include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "LICENSES/**", "Cargo.toml"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,6 +15,8 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust.workspace = true
+laravel-rust-xml-core = { version = "0.1.0", path = "../core" }
 
 [lints]
 workspace = true
