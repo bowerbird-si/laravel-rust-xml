@@ -48,3 +48,7 @@ For a root name and attributes as well as a value, obtain a reader and call its 
 - Explicit field lists and typed constructors replace PHP property reflection.
 - The caller supplies parameter names and order explicitly.
 - URI resolution uses the native URL library, which can normalize escapes and host names differently.
+- The whole document is checked before any callback runs. A namespace that is not a valid URI is accepted.
+- An ampersand in a namespace stays `&`. PHP returns `&#38;`.
+- A function caller skips children of other namespaces with everything in them. PHP can stop early there.
+- The writer refuses characters that XML 1.0 does not allow.

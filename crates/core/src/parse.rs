@@ -41,7 +41,7 @@ fn decode(b: &[u8]) -> Result<String> {
                 .ok_or_else(bad);
         }
     }
-    if b.starts_with(b"<?xml ") {
+    if b.starts_with(b"<?xml") && b.get(5).is_some_and(u8::is_ascii_whitespace) {
         let end = b.iter().position(|&x| x == b'>').ok_or_else(bad)?;
         let d = std::str::from_utf8(&b[..end]).map_err(|_| bad())?;
         if let Some((_, tail)) = d.split_once("encoding") {
@@ -114,14 +114,23 @@ pub(crate) fn document(b: &[u8], l: Limits) -> Result<(Node, String)> {
         match tok.map_err(|e| Error::Parse(e.to_string()))? {
             Token::Declaration { .. } | Token::Comment { .. } | Token::ProcessingInstruction { .. } => {}
             Token::ElementStart { prefix, local, span } => {
+                if span.as_str().starts_with("<:") {
+                    return Err(bad());
+                }
                 if stack.len() >= l.max_depth.min(128) {
                     return Err(Error::Limit("depth"));
                 }
                 current = Some(((prefix.as_str(), local.as_str()), span.start()));
             }
             Token::Attribute {
-                prefix, local, value, ..
+                prefix,
+                local,
+                value,
+                span,
             } => {
+                if span.as_str().starts_with(':') {
+                    return Err(bad());
+                }
                 if attrs.len() >= l.max_attributes {
                     return Err(Error::Limit("attributes"));
                 }
@@ -134,7 +143,7 @@ pub(crate) fn document(b: &[u8], l: Limits) -> Result<(Node, String)> {
             Token::ElementEnd { end, span } => {
                 let mut f = if let ElementEnd::Close(p, n) = end {
                     let mut f = stack.pop().ok_or_else(bad)?;
-                    if f.raw != (p.as_str(), n.as_str()) {
+                    if f.raw != (p.as_str(), n.as_str()) || span.as_str().starts_with("</:") {
                         return Err(bad());
                     }
                     f.node.inner.end = span.start();

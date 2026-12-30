@@ -67,7 +67,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-xml/blob/main/docs/
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-11 tests · 22 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+13 tests · 22 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

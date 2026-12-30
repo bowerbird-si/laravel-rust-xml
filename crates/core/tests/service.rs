@@ -179,3 +179,34 @@ fn typed_callbacks() -> Result<()> {
     );
     Ok(())
 }
+
+#[test]
+fn deep_round_trip() -> Result<()> {
+    let data = format!("<a xmlns=\"\">{}x{}", "<a>".repeat(127), "</a>".repeat(128));
+    let root = Service::new().get_reader(&data)?.parse()?;
+    let mut service = Service::new();
+    service.context.namespace_map = vec![(String::new(), String::new())];
+    let mut w = service.get_writer();
+    w.write(root)?;
+    assert_eq!(w.finish()?, data);
+    Ok(())
+}
+
+#[test]
+fn malformed_tags() -> Result<()> {
+    let s = Service::new();
+    for x in [
+        "<a b=''c=''/>",
+        "<:a/>",
+        "<a :b=''/>",
+        "<a></:a>",
+        "<?xml vers='1.0'?><a/>",
+        "<?xml version='1.0' encoding=''?><a/>",
+    ] {
+        assert!(matches!(s.parse(x), Err(Error::Parse(_))), "{x}");
+    }
+    s.parse("<?xml version = \"1.0\" encoding='UTF-8' standalone='yes' ?><a/>")?;
+    s.parse(b"<?xml version='1.0'\tencoding='iso-8859-1'?><a>\xe9</a>")?;
+    s.parse("<a b='>'\nc=''/>")?;
+    Ok(())
+}

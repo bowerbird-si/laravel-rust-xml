@@ -309,7 +309,7 @@ impl Writer {
     }
     /// Dispatch standardSerializer, class callbacks and XmlSerializable.
     pub fn write(&mut self, v: impl Into<Value>) -> Result<()> {
-        if self.level >= 128 {
+        if self.level >= 512 {
             return Err(Error::Limit("writer recursion"));
         }
         self.level += 1;
