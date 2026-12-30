@@ -16,6 +16,7 @@ php = "8.4"
 
 [environment.packages]
 "sabre/xml" = "4.1.3"
+"sabre/uri" = "3.1.4"
 
 [regenerate]
 setup = "install-php-extensions @composer >/dev/null"
@@ -23,19 +24,172 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 22
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-30
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of sabre/xml"
+id = "parse"
+upstream = "Service::parse strings and streams, root name and value"
 status = "planned"
 core = true
+
+[[ability]]
+id = "expect"
+upstream = "Service::expect one or several roots"
+status = "planned"
+core = true
+
+[[ability]]
+id = "clark"
+upstream = "Service::parseClarkNotation and Reader::getClark"
+status = "planned"
+core = true
+
+[[ability]]
+id = "reader"
+upstream = "Service::getReader, Reader::parse and parseCurrentElement"
+status = "planned"
+core = true
+
+[[ability]]
+id = "inner"
+upstream = "Reader::parseInnerTree and parseGetElements with local maps"
+status = "planned"
+core = true
+
+[[ability]]
+id = "attributes"
+upstream = "Reader::parseAttributes in document order"
+status = "planned"
+core = true
+
+[[ability]]
+id = "text"
+upstream = "Reader::readText including descendants"
+status = "planned"
+core = true
+
+[[ability]]
+id = "mapping"
+upstream = "elementMap and getDeserializerForElementName"
+status = "planned"
+core = true
+
+[[ability]]
+id = "context"
+upstream = "pushContext and popContext restore maps and contextUri"
+status = "planned"
+core = true
+
+[[ability]]
+id = "write"
+upstream = "Service::getWriter and write with indentation"
+status = "planned"
+core = true
+
+[[ability]]
+id = "standard"
+upstream = "Writer::write and standardSerializer scalars, arrays, callbacks and XmlSerializable"
+status = "planned"
+core = true
+
+[[ability]]
+id = "elements"
+upstream = "Writer::startElement and writeElement"
+status = "planned"
+core = true
+
+[[ability]]
+id = "attribute-write"
+upstream = "Writer::writeAttributes and writeAttribute"
+status = "planned"
+core = true
+
+[[ability]]
+id = "namespaces"
+upstream = "namespaceMap, generated prefixes and default namespace resets"
+status = "planned"
+core = true
+
+[[ability]]
+id = "classes"
+upstream = "classMap custom serializers"
+status = "planned"
+core = true
+
+[[ability]]
+id = "objects"
+upstream = "mapValueObject, writeValueObject and valueObject in both directions"
+status = "planned"
+core = true
+
+[[ability]]
+id = "base"
+upstream = "Element Base and XmlDeserializable"
+status = "planned"
+core = true
+
+[[ability]]
+id = "cdata"
+upstream = "Element Cdata"
+status = "planned"
+core = true
+
+[[ability]]
+id = "enum"
+upstream = "Element Elements and enum in both directions"
+status = "planned"
+core = true
+
+[[ability]]
+id = "key-value"
+upstream = "Element KeyValue and keyValue with an optional namespace"
+status = "planned"
+core = true
+
+[[ability]]
+id = "uri"
+upstream = "Element Uri with contextUri"
+status = "planned"
+core = true
+
+[[ability]]
+id = "fragment"
+upstream = "Element XmlFragment, getXml and replay"
+status = "planned"
+core = true
+
+[[ability]]
+id = "repeat"
+upstream = "repeatingElements in both directions"
+status = "planned"
+core = true
+
+[[ability]]
+id = "mixed"
+upstream = "mixedContent text and element sequence"
+status = "planned"
+core = true
+
+[[ability]]
+id = "call"
+upstream = "functionCaller named arguments"
+status = "planned"
+core = true
+
+[[ability]]
+id = "errors"
+upstream = "ParseException, LibXMLException diagnostics and invalid arguments"
+status = "planned"
+core = true
+
+[[ability]]
+id = "options"
+upstream = "Service options and XML parser limits"
+status = "planned"
+core = true
+

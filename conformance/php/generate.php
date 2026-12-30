@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/vendor/autoload.php';
+require_once __DIR__."/oracle.php";
 
 $casesDir = dirname(__DIR__) . '/cases';
 $outDir = dirname(__DIR__) . '/fixtures';
@@ -23,7 +24,7 @@ foreach (glob($casesDir . '/*.json') ?: [] as $file) {
     $cases = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
     $out = [];
     foreach ($cases['cases'] as $case) {
-        $out[] = ['id' => $case['id'], 'out' => dispatch($case)];
+        $out[] = ['id' => $case['id'], 'input' => $case, 'out' => dispatch($case)];
     }
     $fixture = [
         'generated_by' => [
@@ -37,10 +38,3 @@ foreach (glob($casesDir . '/*.json') ?: [] as $file) {
     file_put_contents("$outDir/$group.json", json_encode($fixture, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
 }
 
-/** @param array<string, mixed> $case */
-function dispatch(array $case): mixed
-{
-    return match ($case['fn']) {
-        default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
-    };
-}
